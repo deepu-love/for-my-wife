@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#fdeff2;
+    overflow:hidden;
+}
+
+/* Main box */
+.box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    max-width:400px;
+    margin:80px auto;
+    text-align:center;
+    position:relative;
+    z-index:10;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+.yes{background:#ff4d6d;color:white;}
+.no{background:#ccc;}
+
+input{
+    padding:10px;
+    font-size:16px;
+    width:80%;
+}
+
+img{
+    max-width:100%;
+    border-radius:12px;
+    margin-top:15px;
+}
+
+/* ❤️ Heart animation */
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/azclzLU313E?autoplay=1&loop=1&playlist=azclzLU313E"
+allow="autoplay">
+</iframe>
+
+<div class="box" id="app"></div>
+
+<script>
+const app = document.getElementById("app");
+
+/* ❤️ Create hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+
+function giftQuestion(){
+    app.innerHTML = `
+    <h2>🎁 There is a Valentine gift for you</h2>
+    <button class="yes" onclick="passwordPage()">Yes</button>
+    <button class="no" onclick="errorMsg()">No</button>`;
+}
+
+function errorMsg(){
+    app.innerHTML = `
+    <h3>❌ You only receive it if yes</h3>
+    <button class="yes" onclick="giftQuestion()">Back</button>`;
+}
+
+function passwordPage(){
+    app.innerHTML = `
+    <h3>🔒 Enter a password</h3>
+    <p>Please ask it from me</p>
+    <input id="pass" type="password"><br><br>
+    <button class="yes" onclick="checkPass()">Submit</button>`;
+}
+
+function checkPass(){
+    const p = document.getElementById("pass").value;
+    if(p === "mywifepurvi"){
+        loveQuestion();
+    } else {
+        alert("Wrong password 😢");
+    }
+}
+
+function loveQuestion(){
+    app.innerHTML = `
+    <h3>❤️ Do you love me?</h3>
+    <button class="yes" onclick="believeQuestion()">Yes</button>
+    <button class="no" onclick="onlyYes()">No</button>`;
+}
+
+function onlyYes(){
+    app.innerHTML = `
+    <h3>You only love me after yes ❤️</h3>
+    <button class="yes" onclick="loveQuestion()">Back</button>`;
+}
+
+function believeQuestion(){
+    app.innerHTML = `
+    <h3>💖 Do you believe I loves you?</h3>
+    <button class="yes" onclick="finalYes()">Yes</button>
+    <button class="no" onclick="confirmNo()">No</button>`;
+}
+
+function confirmNo(){
+    app.innerHTML = `
+    <h3>Are you confirm I don’t loves you?</h3>
+    <button class="yes" onclick="tryingBest()">Yes</button>
+    <button class="no" onclick="finalYes()">No</button>`;
+}
+
+function tryingBest(){
+    app.innerHTML = `
+    <h3>🥺 I am trying my best to love you<br>Please give me some time</h3>`;
+}
+
+function finalYes(){
+    app.innerHTML = `
+    <img src="IMG_4212.png">
+    <h2>💝 Happy Valentine’s Day<br>My Love 💝</h2>`;
+}
+
+giftQuestion();
+</script>
+
+</body>
+</html>
